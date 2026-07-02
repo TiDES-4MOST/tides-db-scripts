@@ -86,6 +86,9 @@ CREATE INDEX IF NOT EXISTS idx_human_cls_created ON human_classifications(create
 -- ============================================================
 
 -- Global
+-- tidesclass_id / tidesclass_subclass_id are populated by the pipeline combiner
+-- (m25_combiner or tides_combiner) when it writes the combined result.
+-- They are NULL when the raw sn_type has no match in tides_class.
 CREATE TABLE IF NOT EXISTS pipeline_classification_global (
   id SERIAL PRIMARY KEY,
   tides_id INTEGER NOT NULL
@@ -94,6 +97,14 @@ CREATE TABLE IF NOT EXISTS pipeline_classification_global (
     ON DELETE CASCADE,
   tides_specid BIGINT UNIQUE,
   sn_type VARCHAR(50),
+  tidesclass_id INTEGER
+    REFERENCES tides_class(id)
+    ON UPDATE CASCADE
+    ON DELETE SET NULL,
+  tidesclass_subclass_id INTEGER
+    REFERENCES tides_class_subclass(id)
+    ON UPDATE CASCADE
+    ON DELETE SET NULL,
   probability DOUBLE PRECISION,
   version VARCHAR(20),
   notes TEXT,
@@ -104,6 +115,8 @@ CREATE TABLE IF NOT EXISTS pipeline_classification_global (
 CREATE INDEX IF NOT EXISTS idx_pclass_global_tides ON pipeline_classification_global(tides_id);
 CREATE INDEX IF NOT EXISTS idx_pclass_global_prob ON pipeline_classification_global(probability DESC);
 CREATE INDEX IF NOT EXISTS idx_pclass_global_specid ON pipeline_classification_global(tides_specid);
+CREATE INDEX IF NOT EXISTS idx_pclass_global_tidesclass ON pipeline_classification_global(tidesclass_id);
+CREATE INDEX IF NOT EXISTS idx_pclass_global_tidessubclass ON pipeline_classification_global(tidesclass_subclass_id);
 
 -- Superfit
 CREATE TABLE IF NOT EXISTS pipeline_classification_superfit (
@@ -199,3 +212,14 @@ CREATE INDEX IF NOT EXISTS idx_tides_spec_tides ON tides_spec(tides_id);
 CREATE INDEX IF NOT EXISTS idx_tides_spec_obsdate ON tides_spec(obs_date DESC);
 
 COMMIT;
+
+-- NOTE: tidesclass_id and tidesclass_subclass_id in pipeline_classification_global
+-- are written by the pipeline combiner (m25_combiner or tides_combiner) at
+-- classification time — not by a DB trigger.
+-- The combiner is selected via classification.combiner in config.yml.
+
+-- (placeholder to prevent accidental appending below this line)
+-- ============================================================
+-- END OF tides_unmanaged_tables.sql
+-- ============================================================
+
