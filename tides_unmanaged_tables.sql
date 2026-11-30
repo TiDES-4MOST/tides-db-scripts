@@ -110,7 +110,8 @@ CREATE TABLE IF NOT EXISTS pipeline_classification_global (
   notes TEXT,
   phase DOUBLE PRECISION,
   z DOUBLE PRECISION,
-  zerr DOUBLE PRECISION
+  zerr DOUBLE PRECISION,
+  created TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_pclass_global_tides ON pipeline_classification_global(tides_id);
 CREATE INDEX IF NOT EXISTS idx_pclass_global_prob ON pipeline_classification_global(probability DESC);
@@ -129,7 +130,9 @@ CREATE TABLE IF NOT EXISTS pipeline_classification_superfit (
   sn_type VARCHAR(50),
   probability DOUBLE PRECISION,
   version VARCHAR(20),
-  z DOUBLE PRECISION
+  z DOUBLE PRECISION,
+  results_file TEXT,
+  created TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_pclass_superfit_tides ON pipeline_classification_superfit(tides_id);
 CREATE INDEX IF NOT EXISTS idx_pclass_superfit_prob ON pipeline_classification_superfit(probability DESC);
@@ -149,7 +152,8 @@ CREATE TABLE IF NOT EXISTS pipeline_classification_snid (
   phase DOUBLE PRECISION,
   z DOUBLE PRECISION,
   zerr DOUBLE PRECISION,
-  results_file TEXT
+  results_file TEXT,
+  created TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_pclass_snid_tides ON pipeline_classification_snid(tides_id);
 CREATE INDEX IF NOT EXISTS idx_pclass_snid_prob ON pipeline_classification_snid(probability DESC);
@@ -166,7 +170,8 @@ CREATE TABLE IF NOT EXISTS pipeline_classification_dash (
   sn_type VARCHAR(50),
   probability DOUBLE PRECISION,
   version VARCHAR(20),
-  z DOUBLE PRECISION
+  z DOUBLE PRECISION,
+  created TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_pclass_dash_tides ON pipeline_classification_dash(tides_id);
 CREATE INDEX IF NOT EXISTS idx_pclass_dash_prob ON pipeline_classification_dash(probability DESC);
@@ -182,7 +187,8 @@ CREATE TABLE IF NOT EXISTS pipeline_classification_ed (
   tides_specid BIGINT,
   sn_type VARCHAR(50),
   probability DOUBLE PRECISION,
-  version VARCHAR(20)
+  version VARCHAR(20),
+  created TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_pclass_ed_tides ON pipeline_classification_ed(tides_id);
 CREATE INDEX IF NOT EXISTS idx_pclass_ed_prob ON pipeline_classification_ed(probability DESC);
