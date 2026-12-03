@@ -53,7 +53,9 @@ CREATE TABLE IF NOT EXISTS tides_cand (
   z_gal DOUBLE PRECISION,
   z_source VARCHAR(50),
   confidence DOUBLE PRECISION,
-  released BOOLEAN NOT NULL DEFAULT FALSE
+  released BOOLEAN NOT NULL DEFAULT FALSE,
+  survey_identifiers JSONB NOT NULL DEFAULT '{}'::jsonb,
+  photometry_events JSONB NOT NULL DEFAULT '{}'::jsonb
 );
 CREATE INDEX IF NOT EXISTS idx_tides_cand_lsst_sn_id ON tides_cand(lsst_sn_id);
 
