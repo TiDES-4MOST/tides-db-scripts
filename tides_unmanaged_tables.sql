@@ -20,7 +20,9 @@ BEGIN;
 -- ============================================================
 CREATE TABLE IF NOT EXISTS tides_class (
   id SERIAL PRIMARY KEY,
-  name VARCHAR(50) UNIQUE NOT NULL
+  name VARCHAR(50) UNIQUE NOT NULL,
+  -- Label used on public pages/downloads; NULL = same as name (e.g. Galaxy/Noise -> 'Unclassified')
+  public_name VARCHAR(50)
 );
 CREATE INDEX IF NOT EXISTS idx_tides_class_name ON tides_class(name);
 
